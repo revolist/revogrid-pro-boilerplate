@@ -1,8 +1,8 @@
 minimumReleaseAgeExclude:
-  - '@revolist/revogrid-pro@4.0.25'
-  - '@revolist/revogrid@4.31.5'
-  - '@revolist/svelte-datagrid@4.31.5'
-  - '@revolist/ui@4.0.25'
+  - '@revolist/revogrid-pro@4.2.2'
+  - '@revolist/revogrid@4.32.0'
+  - '@revolist/svelte-datagrid@4.32.0'
+  - '@revolist/ui@4.2.2'
 
 overrides:
-  '@revolist/revogrid': '4.31.5'
+  '@revolist/revogrid': '4.32.0'

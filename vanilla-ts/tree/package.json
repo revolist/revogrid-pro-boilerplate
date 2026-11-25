@@ -14,9 +14,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@revolist/revogrid": "4.31.5",
-    "@revolist/revogrid-pro": "4.0.25",
-    "@revolist/ui": "4.0.25",
+    "@revolist/revogrid": "4.32.0",
+    "@revolist/revogrid-pro": "4.2.2",
+    "@revolist/ui": "4.2.2",
     "preact": "10.29.1"
   },
   "devDependencies": {
@@ -25,7 +25,7 @@
   },
   "pnpm": {
     "overrides": {
-      "@revolist/revogrid": "4.31.5"
+      "@revolist/revogrid": "4.32.0"
     }
   }
 }
