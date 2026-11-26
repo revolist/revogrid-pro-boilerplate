@@ -15,10 +15,10 @@
   },
   "dependencies": {
     "@revolist/revogrid": "4.32.0",
-    "@revolist/revogrid-pro": "4.2.2",
+    "@revolist/revogrid-pro": "4.2.3",
     "@revolist/svelte-datagrid": "4.32.0",
     "svelte": "^5.55.7",
-    "@revolist/ui": "4.2.2",
+    "@revolist/ui": "4.2.3",
     "preact": "10.29.1"
   },
   "devDependencies": {

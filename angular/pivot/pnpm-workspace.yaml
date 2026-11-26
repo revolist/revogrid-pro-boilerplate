@@ -5,9 +5,9 @@ allowBuilds:
   msgpackr-extract: true
 
 minimumReleaseAgeExclude:
-  - '@revolist/revogrid-pro@4.2.2'
-  - '@revolist/pivot@4.2.2'
-  - '@revolist/charts@4.2.2'
+  - '@revolist/revogrid-pro@4.2.2 || 4.2.3'
+  - '@revolist/pivot@4.2.2 || 4.2.3'
+  - '@revolist/charts@4.2.2 || 4.2.3'
   - '@revolist/angular-datagrid@4.32.0'
   - '@revolist/revogrid@4.32.0'
 
