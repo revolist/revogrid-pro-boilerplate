@@ -16,10 +16,10 @@
   "dependencies": {
     "@revolist/react-datagrid": "4.32.0",
     "@revolist/revogrid": "4.32.0",
-    "@revolist/revogrid-pro": "4.2.3",
+    "@revolist/revogrid-pro": "4.3.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "@revolist/ui": "4.2.3",
+    "@revolist/ui": "4.3.2",
     "preact": "10.29.1"
   },
   "devDependencies": {
