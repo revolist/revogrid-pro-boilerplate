@@ -1,11 +1,11 @@
 minimumReleaseAgeExclude:
   - '@revolist/revogrid@4.32.0'
-  - '@revolist/charts@4.3.2 || 4.4.3'
-  - '@revolist/pivot@4.3.2 || 4.4.3'
-  - '@revolist/revogrid-pro@4.3.2 || 4.4.3'
-  - '@revolist/angular-datagrid@4.32.4'
-  - '@revolist/react-datagrid@4.32.4'
-  - '@revolist/vue3-datagrid@4.32.4'
+  - '@revolist/charts@4.3.2 || 4.4.3 || 4.4.5'
+  - '@revolist/pivot@4.3.2 || 4.4.3 || 4.4.5'
+  - '@revolist/revogrid-pro@4.3.2 || 4.4.3 || 4.4.5'
+  - '@revolist/angular-datagrid@4.32.4 || 4.32.5'
+  - '@revolist/react-datagrid@4.32.4 || 4.32.5'
+  - '@revolist/vue3-datagrid@4.32.4 || 4.32.5'
 
 overrides:
   '@revolist/revogrid': '4.32.0'

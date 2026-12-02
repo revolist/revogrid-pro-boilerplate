@@ -15,8 +15,8 @@ importers:
         specifier: 4.32.0
         version: 4.32.0
       '@revolist/revogrid-pro':
-        specifier: 4.4.3
-        version: 4.4.3(@angular/common@22.3.0(@angular/core@22.2.4(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.2.4(rxjs@7.8.2))(@revolist/angular-datagrid@4.32.4)(@revolist/react-datagrid@4.32.4)(@revolist/vue3-datagrid@4.32.4)(@tanstack/query-core@5.104.5)(@types/pdfmake@0.3.3)(preact@10.29.1)(react@19.3.1)(vue@3.5.45(typescript@6.0.3))
+        specifier: 4.4.5
+        version: 4.4.5(@angular/common@22.3.0(@angular/core@22.2.4(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.2.4(rxjs@7.8.2))(@revolist/angular-datagrid@4.32.5)(@revolist/react-datagrid@4.32.5)(@revolist/vue3-datagrid@4.32.5)(@tanstack/query-core@5.104.5)(@types/pdfmake@0.3.3)(preact@10.29.1)(react@19.3.1)(vue@3.5.45(typescript@6.0.3))
       '@revolist/svelte-datagrid':
         specifier: 4.32.0
         version: 4.32.0
@@ -177,20 +177,20 @@ packages:
   '@oxc-project/types@0.143.0':
     resolution: {integrity: sha512-u6JZdLBTLotrNC9Vd6vPssINdzcCzleKAH6EJKImQb7GtYvX5keN2dxkoK44stCc4tffE6QQRtZTXVSzsLUlWA==}
 
-  '@revolist/angular-datagrid@4.32.4':
-    resolution: {integrity: sha512-/91w1BiMfg3z3waMYQbAyz4BzYmhtgJXtHEQ1LpprKQfKPH5R5Fr/+n3xYYrMOxcA7mm2AEuB9plsckAZcxSpg==, tarball: http://npm.rv-grid.com/@revolist/angular-datagrid/-/4766b39b22c10eae834c997339d72b48f58d4c61}
+  '@revolist/angular-datagrid@4.32.5':
+    resolution: {integrity: sha512-yAMB8bjPPfFVydrHEQLuMmBylFAcKgcHsLg7yk2cBZX4yznu59K4H+FfRBpsK6O0ilHbtbFIzfhX7VjMDPGAdg==, tarball: http://npm.rv-grid.com/@revolist/angular-datagrid/-/f46094f323ff046a8404d2059a3fab707b409109}
 
-  '@revolist/react-datagrid@4.32.4':
-    resolution: {integrity: sha512-LK7M0+4kE/RCUqo+OyHnH5GxX00v6SXxcEbgk9+a1lQE/OoJK/wcGhX13uwgLzgELXorKZ7R9CWe+lLAjVkU9w==, tarball: http://npm.rv-grid.com/@revolist/react-datagrid/-/6d43392e87db873eae3bc058c62e461385022bc7}
+  '@revolist/react-datagrid@4.32.5':
+    resolution: {integrity: sha512-cAQtMlnkxgpx8kyc6aOqOWXuusJeS328WQL725mNr/v/Dz19Lnt/oKpJiz4l4nyDth9H+rlVge3Tvac8Z5mJ+g==, tarball: http://npm.rv-grid.com/@revolist/react-datagrid/-/da2a377cdd46d1f74fa983d2269acc81f08e3269}
 
-  '@revolist/revogrid-pro@4.4.3':
-    resolution: {integrity: sha512-YATXHuSEOjb2J9dmMKxfJgHTp9YO8jCLQTCkg2oOJ5UmMHyQ2nTl4cgqhWUD1ZslxNluQAXeii8Y0vqGLK+xKA==, tarball: http://npm.rv-grid.com/@revolist/revogrid-pro/-/df713015f82c6a6b9c10dc1aa585425c0993d2ae}
+  '@revolist/revogrid-pro@4.4.5':
+    resolution: {integrity: sha512-uuFwZkuHIxmHWT1waoxnLyepVgT9dBWcamgZoBFE1/fB6LlXRtJ98jdjBTtiRTHz0RW4eaXo4ws3PU0vjxYY6A==, tarball: http://npm.rv-grid.com/@revolist/revogrid-pro/-/91abb4c405fc209df55aa1553b04c178ec7adcd0}
     peerDependencies:
       '@angular/common': '>=22.2.0'
       '@angular/core': '>=22.2.0'
-      '@revolist/angular-datagrid': ^4.32.4
-      '@revolist/react-datagrid': ^4.32.4
-      '@revolist/vue3-datagrid': ^4.32.4
+      '@revolist/angular-datagrid': ^4.32.5
+      '@revolist/react-datagrid': ^4.32.5
+      '@revolist/vue3-datagrid': ^4.32.5
       '@tanstack/query-core': 5.104.5
       '@types/pdfmake': 0.3.3
       preact: ^10.29.1
@@ -213,8 +213,8 @@ packages:
       svelte: ^5.55.0
       vue: ^3.5.0
 
-  '@revolist/vue3-datagrid@4.32.4':
-    resolution: {integrity: sha512-d2Afbvtm/hzOKJNqbuO6WaZ61oKmm/cbwCq9STXZS8G2Sg2HCu+xY96Uvj1UnDBFYHLLmD6wpP0jAwRnaLeS2g==, tarball: http://npm.rv-grid.com/@revolist/vue3-datagrid/-/6d7a5ea419bfe28730b5d6b32ec6ecf8a7fc1664}
+  '@revolist/vue3-datagrid@4.32.5':
+    resolution: {integrity: sha512-F6Oa+QEbTk/BhCzfYjYmYkqVnzYmQG9wAbTLzyzTU4gqnj8RIB4Lx4pAfoY0g7P25YC5kc1sDJ8f2ozVSFKudA==, tarball: http://npm.rv-grid.com/@revolist/vue3-datagrid/-/6de786925698f10deb9b9729696ed198f8957095}
 
   '@rolldown/binding-android-arm64@1.2.3':
     resolution: {integrity: sha512-zrJtHDcaZJ1Fp7xf4hNl+7seH9Cn/N5TwLYkhgXREtBwAd/jaqW3uqeHxpDugJLVICWg4eW44kOQEGJ1r6jCGw==}
@@ -823,25 +823,25 @@ snapshots:
 
   '@oxc-project/types@0.143.0': {}
 
-  '@revolist/angular-datagrid@4.32.4':
+  '@revolist/angular-datagrid@4.32.5':
     dependencies:
       '@revolist/revogrid': 4.32.0
       '@stencil/core': 4.45.6
       tslib: 2.9.1
 
-  '@revolist/react-datagrid@4.32.4':
+  '@revolist/react-datagrid@4.32.5':
     dependencies:
       '@revolist/revogrid': 4.32.0
 
-  '@revolist/revogrid-pro@4.4.3(@angular/common@22.3.0(@angular/core@22.2.4(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.2.4(rxjs@7.8.2))(@revolist/angular-datagrid@4.32.4)(@revolist/react-datagrid@4.32.4)(@revolist/vue3-datagrid@4.32.4)(@tanstack/query-core@5.104.5)(@types/pdfmake@0.3.3)(preact@10.29.1)(react@19.3.1)(vue@3.5.45(typescript@6.0.3))':
+  '@revolist/revogrid-pro@4.4.5(@angular/common@22.3.0(@angular/core@22.2.4(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.2.4(rxjs@7.8.2))(@revolist/angular-datagrid@4.32.5)(@revolist/react-datagrid@4.32.5)(@revolist/vue3-datagrid@4.32.5)(@tanstack/query-core@5.104.5)(@types/pdfmake@0.3.3)(preact@10.29.1)(react@19.3.1)(vue@3.5.45(typescript@6.0.3))':
     dependencies:
       '@angular/common': 22.3.0(@angular/core@22.2.4(rxjs@7.8.2))(rxjs@7.8.2)
       '@angular/core': 22.2.4(rxjs@7.8.2)
       '@formulajs/formulajs': 4.6.1
-      '@revolist/angular-datagrid': 4.32.4
-      '@revolist/react-datagrid': 4.32.4
+      '@revolist/angular-datagrid': 4.32.5
+      '@revolist/react-datagrid': 4.32.5
       '@revolist/revogrid': 4.32.0
-      '@revolist/vue3-datagrid': 4.32.4
+      '@revolist/vue3-datagrid': 4.32.5
       '@tanstack/query-core': 5.104.5
       '@types/pdfmake': 0.3.3
       preact: 10.29.1
@@ -864,7 +864,7 @@ snapshots:
       svelte: 5.56.8
       vue: 3.5.45(typescript@6.0.3)
 
-  '@revolist/vue3-datagrid@4.32.4':
+  '@revolist/vue3-datagrid@4.32.5':
     dependencies:
       '@revolist/revogrid': 4.32.0
 
