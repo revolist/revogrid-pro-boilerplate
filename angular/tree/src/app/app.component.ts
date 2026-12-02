@@ -1,5 +1,10 @@
 import { UiControlDirective } from '@revolist/ui/angular-control';
-import { Component, ViewChild, ElementRef, ViewEncapsulation } from '@angular/core';
+import {
+  Component,
+  ViewChild,
+  ElementRef,
+  ViewEncapsulation,
+} from '@angular/core';
 import { RevoGrid } from '@revolist/angular-datagrid';
 import {
   TreeDataPlugin,
@@ -36,11 +41,11 @@ export class AppComponent {
 
   source = [
     { id: 1, parentId: null, name: 'Engineering', department: 'Division' },
-    { id: 2, parentId: 1,    name: 'Frontend',    department: 'Team' },
-    { id: 3, parentId: 2,    name: 'Alice',       department: 'Engineer' },
-    { id: 4, parentId: 2,    name: 'Bob',         department: 'Engineer' },
-    { id: 5, parentId: 1,    name: 'Backend',     department: 'Team' },
-    { id: 6, parentId: 5,    name: 'Carol',       department: 'Engineer' },
+    { id: 2, parentId: 1, name: 'Frontend', department: 'Team' },
+    { id: 3, parentId: 2, name: 'Alice', department: 'Engineer' },
+    { id: 4, parentId: 2, name: 'Bob', department: 'Engineer' },
+    { id: 5, parentId: 1, name: 'Backend', department: 'Team' },
+    { id: 6, parentId: 5, name: 'Carol', department: 'Engineer' },
   ];
 
   columns = [
@@ -60,10 +65,14 @@ export class AppComponent {
   };
 
   expandAll() {
-    this.gridRef.nativeElement.dispatchEvent(new CustomEvent(TREE_EXPAND_ALL_EVENT));
+    this.gridRef.nativeElement.dispatchEvent(
+      new CustomEvent(TREE_EXPAND_ALL_EVENT),
+    );
   }
 
   collapseAll() {
-    this.gridRef.nativeElement.dispatchEvent(new CustomEvent(TREE_COLLAPSE_ALL_EVENT));
+    this.gridRef.nativeElement.dispatchEvent(
+      new CustomEvent(TREE_COLLAPSE_ALL_EVENT),
+    );
   }
 }
