@@ -14,11 +14,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@revolist/revogrid": "4.32.0",
+    "@revolist/revogrid": "4.32.4",
     "@revolist/revogrid-pro": "4.4.5",
-    "@revolist/svelte-datagrid": "4.32.0",
+    "@revolist/svelte-datagrid": "4.32.4",
     "svelte": "^5.55.7",
-    "@revolist/ui": "4.3.2",
+    "@revolist/ui": "4.4.1",
     "preact": "10.29.1"
   },
   "devDependencies": {
@@ -28,7 +28,7 @@
   },
   "pnpm": {
     "overrides": {
-      "@revolist/revogrid": "4.32.0"
+      "@revolist/revogrid": "4.32.4"
     }
   }
 }
