@@ -23,26 +23,29 @@ import '@revolist/pivot/styles.css';
 
 const source = shallowRef([
   { region: 'North', product: 'Laptop', sales: 1200, quantity: 10 },
-  { region: 'North', product: 'Phone',  sales: 800,  quantity: 20 },
-  { region: 'South', product: 'Laptop', sales: 950,  quantity: 8  },
-  { region: 'South', product: 'Phone',  sales: 1100, quantity: 25 },
-  { region: 'East',  product: 'Laptop', sales: 700,  quantity: 6  },
-  { region: 'East',  product: 'Phone',  sales: 600,  quantity: 15 },
+  { region: 'North', product: 'Phone', sales: 800, quantity: 20 },
+  { region: 'South', product: 'Laptop', sales: 950, quantity: 8 },
+  { region: 'South', product: 'Phone', sales: 1100, quantity: 25 },
+  { region: 'East', product: 'Laptop', sales: 700, quantity: 6 },
+  { region: 'East', product: 'Phone', sales: 600, quantity: 15 },
 ]);
 
 const plugins = shallowRef([PivotPlugin]);
 
 const pivotConfig = shallowRef<PivotConfig>({
   dimensions: [
-    { prop: 'region',   sortable: true, filter: ['selection'] },
-    { prop: 'product',  sortable: true },
-    { prop: 'sales',    aggregators: { sum: commonAggregators.sum, avg: commonAggregators.avg } },
+    { prop: 'region', sortable: true, filter: ['selection'] },
+    { prop: 'product', sortable: true },
+    {
+      prop: 'sales',
+      aggregators: { sum: commonAggregators.sum, avg: commonAggregators.avg },
+    },
     { prop: 'quantity', aggregators: { sum: commonAggregators.sum } },
   ],
   rows: ['region'],
   columns: ['product'],
   values: [
-    { prop: 'sales',    aggregator: 'sum' },
+    { prop: 'sales', aggregator: 'sum' },
     { prop: 'quantity', aggregator: 'sum' },
   ],
   hasConfigurator: true,

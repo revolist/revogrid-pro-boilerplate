@@ -5,10 +5,10 @@ Each example is a self-contained project you can clone, install, and run in minu
 
 ## Examples
 
-| Folder | Plugin | Package |
-|--------|--------|---------|
+| Folder   | Plugin                                      | Package                                      |
+| -------- | ------------------------------------------- | -------------------------------------------- |
 | `pivot/` | Pivot table with drag-and-drop configurator | `@revolist/pivot`, plus shared APIs from Pro |
-| `tree/` | Hierarchical tree data with expand/collapse | `@revolist/revogrid-pro` |
+| `tree/`  | Hierarchical tree data with expand/collapse | `@revolist/revogrid-pro`                     |
 
 Each example is available for five frameworks:
 
@@ -49,10 +49,10 @@ between full and trial packages.
 
 ## Available scripts
 
-| Script | Description |
-|--------|-------------|
-| `pnpm dev` | Start the Vite dev server with HMR |
-| `pnpm build` | Type-check and build for production |
+| Script         | Description                          |
+| -------------- | ------------------------------------ |
+| `pnpm dev`     | Start the Vite dev server with HMR   |
+| `pnpm build`   | Type-check and build for production  |
 | `pnpm preview` | Preview the production build locally |
 
 From the repository root, maintainers can reproduce the clean compatibility
@@ -68,11 +68,11 @@ not use monorepo workspace packages or an existing root `node_modules` tree.
 
 ## Packages used
 
-| Package | Description |
-|---------|-------------|
-| [`@revolist/revogrid`](https://rv-grid.com) | Core grid (Web Component) |
-| `@revolist/pivot` | Direct Pivot API at version 4.0.1 |
-| `@revolist/revogrid-pro` | Shared Pro APIs and Tree API at version 4.0.6 |
+| Package                                     | Description                                   |
+| ------------------------------------------- | --------------------------------------------- |
+| [`@revolist/revogrid`](https://rv-grid.com) | Core grid (Web Component)                     |
+| `@revolist/pivot`                           | Direct Pivot API at version 4.0.1             |
+| `@revolist/revogrid-pro`                    | Shared Pro APIs and Tree API at version 4.0.6 |
 
 ## Project structure
 

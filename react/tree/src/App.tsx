@@ -12,30 +12,39 @@ import '@revolist/revogrid-pro/styles.css';
 const App: React.FC = () => {
   const gridRef = useRef<HTMLRevoGridElement>(null);
 
-  const source = useMemo(() => [
-    { id: 1, parentId: null, name: 'Engineering', department: 'Division' },
-    { id: 2, parentId: 1,    name: 'Frontend',    department: 'Team' },
-    { id: 3, parentId: 2,    name: 'Alice',       department: 'Engineer' },
-    { id: 4, parentId: 2,    name: 'Bob',         department: 'Engineer' },
-    { id: 5, parentId: 1,    name: 'Backend',     department: 'Team' },
-    { id: 6, parentId: 5,    name: 'Carol',       department: 'Engineer' },
-  ], []);
+  const source = useMemo(
+    () => [
+      { id: 1, parentId: null, name: 'Engineering', department: 'Division' },
+      { id: 2, parentId: 1, name: 'Frontend', department: 'Team' },
+      { id: 3, parentId: 2, name: 'Alice', department: 'Engineer' },
+      { id: 4, parentId: 2, name: 'Bob', department: 'Engineer' },
+      { id: 5, parentId: 1, name: 'Backend', department: 'Team' },
+      { id: 6, parentId: 5, name: 'Carol', department: 'Engineer' },
+    ],
+    [],
+  );
 
-  const columns = useMemo(() => [
-    { name: 'Name', prop: 'name', size: 260, tree: true },
-    { name: 'Department', prop: 'department', size: 160 },
-  ], []);
+  const columns = useMemo(
+    () => [
+      { name: 'Name', prop: 'name', size: 260, tree: true },
+      { name: 'Department', prop: 'department', size: 160 },
+    ],
+    [],
+  );
 
   const plugins = useMemo(() => [TreeDataPlugin], []);
 
-  const additionalData = useMemo(() => ({
-    tree: {
-      idField: 'id',
-      parentIdField: 'parentId',
-      rootParentId: null,
-      expandAll: true,
-    },
-  }), []);
+  const additionalData = useMemo(
+    () => ({
+      tree: {
+        idField: 'id',
+        parentIdField: 'parentId',
+        rootParentId: null,
+        expandAll: true,
+      },
+    }),
+    [],
+  );
 
   const expandAll = () => {
     gridRef.current?.dispatchEvent(new CustomEvent(TREE_EXPAND_ALL_EVENT));
