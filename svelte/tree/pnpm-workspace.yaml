@@ -1,5 +1,5 @@
 minimumReleaseAgeExclude:
-  - '@revolist/revogrid-pro@4.3.2 || 4.4.3 || 4.4.5'
+  - '@revolist/revogrid-pro@4.3.2 || 4.4.3 || 4.4.5 || 4.6.1'
   - '@revolist/revogrid@4.32.0'
   - '@revolist/svelte-datagrid@4.32.0'
   - '@revolist/ui@4.3.2'
@@ -8,7 +8,7 @@ minimumReleaseAgeExclude:
   - '@revolist/vue3-datagrid@4.32.4 || 4.32.5'
 
 overrides:
-  '@revolist/angular-datagrid': '4.32.4'
-  '@revolist/react-datagrid': '4.32.4'
-  '@revolist/vue3-datagrid': '4.32.4'
-  '@revolist/revogrid': '4.32.4'
+  '@revolist/angular-datagrid': '4.32.6'
+  '@revolist/react-datagrid': '4.32.6'
+  '@revolist/vue3-datagrid': '4.32.6'
+  '@revolist/revogrid': '4.32.6'

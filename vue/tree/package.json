@@ -14,9 +14,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@revolist/revogrid": "4.32.4",
-    "@revolist/revogrid-pro": "4.4.5",
-    "@revolist/vue3-datagrid": "4.32.4",
+    "@revolist/revogrid": "4.32.6",
+    "@revolist/revogrid-pro": "4.6.1",
+    "@revolist/vue3-datagrid": "4.32.6",
     "vue": "^3.5.33",
     "@revolist/ui": "4.4.1",
     "preact": "10.29.1"
@@ -29,7 +29,7 @@
   },
   "pnpm": {
     "overrides": {
-      "@revolist/revogrid": "4.32.4"
+      "@revolist/revogrid": "4.32.6"
     }
   }
 }
