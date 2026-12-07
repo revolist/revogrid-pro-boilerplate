@@ -38,8 +38,8 @@ importers:
         specifier: 4.32.6
         version: 4.32.6
       '@revolist/pivot':
-        specifier: 4.6.1
-        version: 4.6.1(@angular/core@22.1.1(@angular/compiler@22.1.1)(rxjs@7.8.2)(zone.js@0.15.1))(react@19.3.1)(vue@3.5.46(typescript@6.0.3))
+        specifier: 4.6.3
+        version: 4.6.3(@angular/core@22.1.1(@angular/compiler@22.1.1)(rxjs@7.8.2)(zone.js@0.15.1))(react@19.3.1)(vue@3.5.46(typescript@6.0.3))
       '@revolist/revogrid':
         specifier: 4.32.6
         version: 4.32.6
@@ -47,8 +47,8 @@ importers:
         specifier: 2.0.27
         version: 2.0.27
       '@revolist/revogrid-pro':
-        specifier: 4.6.1
-        version: 4.6.1
+        specifier: 4.6.3
+        version: 4.6.3
       rxjs:
         specifier: ~7.8.0
         version: 7.8.2
@@ -1075,13 +1075,13 @@ packages:
   '@revolist/angular-datagrid@4.32.6':
     resolution: {integrity: sha512-FusRCyuKvfHHvmeopWz1sEWcyw2h1X8OsF8oNyFGr1Z+Ajil6h99+SJTttzcjBSbMkoNJvOGd7VTYC5vslLtjQ==, tarball: http://npm.rv-grid.com/@revolist/angular-datagrid/-/4fcf20c788a9b919f89832c3ddd05e23f29eb837}
 
-  '@revolist/charts@4.6.1':
-    resolution: {integrity: sha512-DPG51KLvAGm0wnER7cNUTIVfF8Mr1EYfohnWzaLmwPP86sVEEUjfzBK5NTUrNAmBPnm52UMK8SXu2wuG7IedxA==, tarball: http://npm.rv-grid.com/@revolist/charts/-/10aa25b6685d5803dd99fa3a31fa407ad999cb59}
+  '@revolist/charts@4.6.3':
+    resolution: {integrity: sha512-e/ZyMykeh9UFPOLEL5wjXUDLiVfOEm2Cxa4zODt09pnqVXyWJljyRUMSJAwRKnjaTglY/Iv/KbQuCgMzkFdfkw==, tarball: http://npm.rv-grid.com/@revolist/charts/-/c3294f57faf891480a4a0fb26c63c5072d868cef}
     peerDependencies:
       '@revolist/revogrid': 4.32.6
 
-  '@revolist/pivot@4.6.1':
-    resolution: {integrity: sha512-WXNjf9ZrPKzYNX9brW2UHKFrw8acq2HGkEN9HbUTZs9nJoHOkHknZqMX0+v1ZbrzssUtwANiNW7Za8f+LBPisQ==, tarball: http://npm.rv-grid.com/@revolist/pivot/-/3a6978df919d49641e7312bc847080500f553062}
+  '@revolist/pivot@4.6.3':
+    resolution: {integrity: sha512-AJr39krJEOQFBNVxMU7GlSvPNhJ8eh2A34KHTjbg1rUq8BJ4n6GWa3tWAOI8Ynm/L5k8LlDkwP7xHzGq2gQwmQ==, tarball: http://npm.rv-grid.com/@revolist/pivot/-/ce41154bb583b890bc0706c66580abca35d10f08}
     peerDependencies:
       '@angular/core': '>=22.2.0'
       react: '>=18'
@@ -1090,8 +1090,8 @@ packages:
   '@revolist/revogrid-column-date@2.0.27':
     resolution: {integrity: sha512-zb77cKO8Z2We1NxoSKx7hIGTsVjb/GHOsJdSkAUg/ks3ZMBlJYohbdJ9TlTyrE/i7eVEpeWabHEAScbN4aVbjg==, tarball: http://npm.rv-grid.com/@revolist/revogrid-column-date/-/aa2b839a727b17a0b59f9ab739fe035b3ce86a9a}
 
-  '@revolist/revogrid-pro@4.6.1':
-    resolution: {integrity: sha512-Uh5vwYTTRDf9OW88UjBsxcM2FRnP6Spo/v6cN2DF/kwk4tsPyTrqvvyXGndtVeY+xuCR/FKayqvtersCkBHVHQ==, tarball: http://npm.rv-grid.com/@revolist/revogrid-pro/-/b1dfa732badc8f1e78e54be7d42f3010de28e2d3}
+  '@revolist/revogrid-pro@4.6.3':
+    resolution: {integrity: sha512-nXTGk9OTK+pt1foD8lLdeUUc7/ERuDmdVGm5P/Y8TmK1+Nmllr9dL1N3RNY3Bksz3LoDFGy2onkjNb4VBV5I+w==, tarball: http://npm.rv-grid.com/@revolist/revogrid-pro/-/22908b7370c514cbe08724f4f3166c2bbb5ed081}
 
   '@revolist/revogrid@4.32.6':
     resolution: {integrity: sha512-zjrbT/wAfoWbqkwfvA4R2zsVWntA5ii+qoCSrD6tdbjnYJr9azzrpa8+DcpmLFZLwcWWS6yyg6kPWCxfidEtoQ==, tarball: http://npm.rv-grid.com/@revolist/revogrid/-/a4a98aa070f1d6463f2511cfaf361970e5af9aa8}
@@ -3284,7 +3284,7 @@ snapshots:
       '@stencil/core': 4.44.0
       tslib: 2.8.1
 
-  '@revolist/charts@4.6.1(@revolist/revogrid@4.32.6)':
+  '@revolist/charts@4.6.3(@revolist/revogrid@4.32.6)':
     dependencies:
       '@revolist/revogrid': 4.32.6
       '@tanstack/query-core': 5.104.5
@@ -3297,13 +3297,13 @@ snapshots:
       - preact-render-to-string
       - utf-8-validate
 
-  '@revolist/pivot@4.6.1(@angular/core@22.1.1(@angular/compiler@22.1.1)(rxjs@7.8.2)(zone.js@0.15.1))(react@19.3.1)(vue@3.5.46(typescript@6.0.3))':
+  '@revolist/pivot@4.6.3(@angular/core@22.1.1(@angular/compiler@22.1.1)(rxjs@7.8.2)(zone.js@0.15.1))(react@19.3.1)(vue@3.5.46(typescript@6.0.3))':
     dependencies:
       '@angular/core': 22.1.1(@angular/compiler@22.1.1)(rxjs@7.8.2)(zone.js@0.15.1)
       '@fortawesome/fontawesome-free': 7.3.1
-      '@revolist/charts': 4.6.1(@revolist/revogrid@4.32.6)
+      '@revolist/charts': 4.6.3(@revolist/revogrid@4.32.6)
       '@revolist/revogrid': 4.32.6
-      '@revolist/revogrid-pro': 4.6.1
+      '@revolist/revogrid-pro': 4.6.3
       '@tanstack/query-core': 5.104.5
       fflate: 0.8.3
       preact: 10.29.8
@@ -3316,7 +3316,7 @@ snapshots:
 
   '@revolist/revogrid-column-date@2.0.27': {}
 
-  '@revolist/revogrid-pro@4.6.1':
+  '@revolist/revogrid-pro@4.6.3':
     dependencies:
       '@formulajs/formulajs': 4.6.1
       '@revolist/revogrid': 4.32.6

@@ -1,7 +1,7 @@
 minimumReleaseAgeExclude:
-  - '@revolist/revogrid-pro@4.3.2 || 4.4.3 || 4.4.5 || 4.6.1'
-  - '@revolist/pivot@4.3.2 || 4.4.3 || 4.4.5 || 4.6.1'
-  - '@revolist/charts@4.3.2 || 4.4.3 || 4.4.5 || 4.6.1'
+  - '@revolist/revogrid-pro@4.3.2 || 4.4.3 || 4.4.5 || 4.6.3'
+  - '@revolist/pivot@4.3.2 || 4.4.3 || 4.4.5 || 4.6.3'
+  - '@revolist/charts@4.3.2 || 4.4.3 || 4.4.5 || 4.6.3'
   - '@revolist/revogrid@4.32.0'
   - '@revolist/svelte-datagrid@4.32.0'
   - '@revolist/angular-datagrid@4.32.4 || 4.32.5'

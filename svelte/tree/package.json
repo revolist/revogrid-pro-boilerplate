@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@revolist/revogrid": "4.32.6",
-    "@revolist/revogrid-pro": "4.6.1",
+    "@revolist/revogrid-pro": "4.6.3",
     "@revolist/svelte-datagrid": "4.32.6",
     "svelte": "^5.55.7",
     "@revolist/ui": "4.4.1",
