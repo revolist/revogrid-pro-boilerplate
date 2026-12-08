@@ -9,18 +9,22 @@ import '@revolist/ui/styles.css';
  */
 
 import { defineCustomElements } from '@revolist/revogrid/loader';
-import { TreeDataPlugin, TREE_EXPAND_ALL_EVENT, TREE_COLLAPSE_ALL_EVENT } from '@revolist/revogrid-pro';
+import {
+  TreeDataPlugin,
+  TREE_EXPAND_ALL_EVENT,
+  TREE_COLLAPSE_ALL_EVENT,
+} from '@revolist/revogrid-pro';
 import '@revolist/revogrid-pro/styles.css';
 
 defineCustomElements();
 
 const source = [
   { id: 1, parentId: null, name: 'Engineering', department: 'Division' },
-  { id: 2, parentId: 1,    name: 'Frontend',    department: 'Team' },
-  { id: 3, parentId: 2,    name: 'Alice',       department: 'Engineer' },
-  { id: 4, parentId: 2,    name: 'Bob',         department: 'Engineer' },
-  { id: 5, parentId: 1,    name: 'Backend',     department: 'Team' },
-  { id: 6, parentId: 5,    name: 'Carol',       department: 'Engineer' },
+  { id: 2, parentId: 1, name: 'Frontend', department: 'Team' },
+  { id: 3, parentId: 2, name: 'Alice', department: 'Engineer' },
+  { id: 4, parentId: 2, name: 'Bob', department: 'Engineer' },
+  { id: 5, parentId: 1, name: 'Backend', department: 'Team' },
+  { id: 6, parentId: 5, name: 'Carol', department: 'Engineer' },
 ];
 
 const grid = document.createElement('revo-grid') as HTMLRevoGridElement;
@@ -52,11 +56,13 @@ const toolbar = document.querySelector('#toolbar')!;
 
 const expandBtn = createControl(document, 'button');
 expandBtn.textContent = 'Expand All';
-expandBtn.onclick = () => grid.dispatchEvent(new CustomEvent(TREE_EXPAND_ALL_EVENT));
+expandBtn.onclick = () =>
+  grid.dispatchEvent(new CustomEvent(TREE_EXPAND_ALL_EVENT));
 
 const collapseBtn = createControl(document, 'button');
 collapseBtn.textContent = 'Collapse All';
-collapseBtn.onclick = () => grid.dispatchEvent(new CustomEvent(TREE_COLLAPSE_ALL_EVENT));
+collapseBtn.onclick = () =>
+  grid.dispatchEvent(new CustomEvent(TREE_COLLAPSE_ALL_EVENT));
 
 toolbar.appendChild(expandBtn);
 toolbar.appendChild(collapseBtn);
