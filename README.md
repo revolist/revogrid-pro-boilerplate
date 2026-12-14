@@ -71,8 +71,8 @@ not use monorepo workspace packages or an existing root `node_modules` tree.
 | Package                                     | Description                                   |
 | ------------------------------------------- | --------------------------------------------- |
 | [`@revolist/revogrid`](https://rv-grid.com) | Core grid (Web Component)                     |
-| `@revolist/pivot`                           | Direct Pivot API at version 4.0.1             |
-| `@revolist/revogrid-pro`                    | Shared Pro APIs and Tree API at version 4.0.6 |
+| `@revolist/pivot`                           | Direct Pivot API at version 4.8.0             |
+| `@revolist/revogrid-pro`                    | Shared Pro APIs and Tree API at version 4.8.0 |
 
 ## Project structure
 
