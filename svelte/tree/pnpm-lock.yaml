@@ -18,8 +18,8 @@ importers:
         specifier: 4.32.6
         version: 4.32.6
       '@revolist/revogrid-pro':
-        specifier: 4.8.0
-        version: 4.8.0
+        specifier: 4.8.1
+        version: 4.8.1
       '@revolist/svelte-datagrid':
         specifier: 4.32.6
         version: 4.32.6
@@ -173,8 +173,8 @@ packages:
   '@oxc-project/types@0.143.0':
     resolution: {integrity: sha512-u6JZdLBTLotrNC9Vd6vPssINdzcCzleKAH6EJKImQb7GtYvX5keN2dxkoK44stCc4tffE6QQRtZTXVSzsLUlWA==}
 
-  '@revolist/revogrid-pro@4.8.0':
-    resolution: {integrity: sha512-ZOKNb193UJnTNtzLo/WVYNVi+32A+OMi2axz7tXRPtaaNeZioqer9RnXnZRwswjR74C3mZMvCiu0kJ7Kqv+avw==, tarball: http://npm.rv-grid.com/@revolist/revogrid-pro/-/3d9205fa21526043f07eb8a49683fa41517dfe22}
+  '@revolist/revogrid-pro@4.8.1':
+    resolution: {integrity: sha512-X37+QujbtH8cpmO2YUK/TwL3Q2+6tzPI07XUY92rtE2kn4CZeuLZuZXyewJCRCuwXkOj02OoiDRrsS4hF0fAig==, tarball: http://npm.rv-grid.com/@revolist/revogrid-pro/-/8cad945ea7cd5afd87880a4057ae55c0c586e92c}
 
   '@revolist/revogrid@4.32.6':
     resolution: {integrity: sha512-zjrbT/wAfoWbqkwfvA4R2zsVWntA5ii+qoCSrD6tdbjnYJr9azzrpa8+DcpmLFZLwcWWS6yyg6kPWCxfidEtoQ==, tarball: http://npm.rv-grid.com/@revolist/revogrid/-/a4a98aa070f1d6463f2511cfaf361970e5af9aa8}
@@ -735,7 +735,7 @@ snapshots:
 
   '@oxc-project/types@0.143.0': {}
 
-  '@revolist/revogrid-pro@4.8.0':
+  '@revolist/revogrid-pro@4.8.1':
     dependencies:
       '@formulajs/formulajs': 4.6.1
       '@revolist/revogrid': 4.32.6
