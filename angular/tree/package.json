@@ -22,11 +22,11 @@
     "@angular/router": "^22.1.0",
     "@revolist/angular-datagrid": "4.32.6",
     "@revolist/revogrid": "4.32.6",
-    "@revolist/revogrid-pro": "4.11.1",
+    "@revolist/revogrid-pro": "4.13.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0",
-    "@revolist/ui": "4.11.1",
+    "@revolist/ui": "4.13.0",
     "preact": "10.29.1"
   },
   "devDependencies": {
