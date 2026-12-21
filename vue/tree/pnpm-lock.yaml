@@ -17,11 +17,11 @@ importers:
         specifier: 4.32.6
         version: 4.32.6
       '@revolist/revogrid-pro':
-        specifier: 4.13.0
-        version: 4.13.0
+        specifier: 4.13.1
+        version: 4.13.1
       '@revolist/ui':
-        specifier: 4.13.0
-        version: 4.13.0(@angular/core@22.2.4(rxjs@7.8.2))(pdfjs-dist@6.5.438)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.57.3)(vue@3.5.41(typescript@6.0.3))
+        specifier: 4.13.1
+        version: 4.13.1(@angular/core@22.2.4(rxjs@7.8.2))(pdfjs-dist@6.5.438)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.57.3)(vue@3.5.41(typescript@6.0.3))
       '@revolist/vue3-datagrid':
         specifier: 4.32.6
         version: 4.32.6
@@ -175,14 +175,14 @@ packages:
   '@oxc-project/types@0.143.0':
     resolution: {integrity: sha512-u6JZdLBTLotrNC9Vd6vPssINdzcCzleKAH6EJKImQb7GtYvX5keN2dxkoK44stCc4tffE6QQRtZTXVSzsLUlWA==}
 
-  '@revolist/revogrid-pro@4.13.0':
-    resolution: {integrity: sha512-BVfy6HDGBc/1X7su4MU9dvVxFa2vai4h+LR67LN2P1F5/jYN3poyIfWoi5K3qs+TFGXAjpUnlMqhcD24k8Dkiw==, tarball: http://npm.rv-grid.com/@revolist/revogrid-pro/-/ccc12e283bd99b1a3730ab9c8c7df9bcb335fe14}
+  '@revolist/revogrid-pro@4.13.1':
+    resolution: {integrity: sha512-zoIA70bvNc9ZSJxrPRMHUCyi1pHBiKOy7mwT3kp8j7Q7/gOD2Xn1klBi2m9IsDSVt9lEzqN6Li3YTiF33kcFRA==, tarball: http://npm.rv-grid.com/@revolist/revogrid-pro/-/7092e34318ea1ddf3a8d74f279152469e780acb0}
 
   '@revolist/revogrid@4.32.6':
     resolution: {integrity: sha512-zjrbT/wAfoWbqkwfvA4R2zsVWntA5ii+qoCSrD6tdbjnYJr9azzrpa8+DcpmLFZLwcWWS6yyg6kPWCxfidEtoQ==, tarball: http://npm.rv-grid.com/@revolist/revogrid/-/a4a98aa070f1d6463f2511cfaf361970e5af9aa8}
 
-  '@revolist/ui@4.13.0':
-    resolution: {integrity: sha512-Uwjs0eVwtCoIV1VIoh8MZ7A2m4FOLw9Xxt8VkheBhpEZ2dBQyJO8RZHnZiHQtmTKoIfqxXLCSA7OMqVvIRGwhA==, tarball: http://npm.rv-grid.com/@revolist/ui/-/c04cab70612dee66e54f16bedf951936f5dc31b9}
+  '@revolist/ui@4.13.1':
+    resolution: {integrity: sha512-izcxg7QjSueCP95jqlrq9xBG3s0isz43TkwgZrPUwX5xx0yUSxNy6mGngidcNuWlTv5bLEPcbqDmDx9iMTj02w==, tarball: http://npm.rv-grid.com/@revolist/ui/-/608ac3fcda2b96a4c4e7a46bbe04cb2f28580a3a}
     peerDependencies:
       '@angular/core': '>=20'
       pdfjs-dist: ^6.4.299
@@ -762,7 +762,7 @@ snapshots:
 
   '@oxc-project/types@0.143.0': {}
 
-  '@revolist/revogrid-pro@4.13.0':
+  '@revolist/revogrid-pro@4.13.1':
     dependencies:
       '@formulajs/formulajs': 4.6.1
       '@revolist/revogrid': 4.32.6
@@ -771,7 +771,7 @@ snapshots:
 
   '@revolist/revogrid@4.32.6': {}
 
-  '@revolist/ui@4.13.0(@angular/core@22.2.4(rxjs@7.8.2))(pdfjs-dist@6.5.438)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.57.3)(vue@3.5.41(typescript@6.0.3))':
+  '@revolist/ui@4.13.1(@angular/core@22.2.4(rxjs@7.8.2))(pdfjs-dist@6.5.438)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.57.3)(vue@3.5.41(typescript@6.0.3))':
     dependencies:
       '@angular/core': 22.2.4(rxjs@7.8.2)
       pdfjs-dist: 6.5.438
