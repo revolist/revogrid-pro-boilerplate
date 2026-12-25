@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process';
 import {
+  chmodSync,
   lstatSync,
   mkdirSync,
   mkdtempSync,
@@ -11,7 +12,7 @@ import {
   rmSync,
   rmdirSync,
 } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createTrialStarter } from './create-trial-starter.mjs';
 
@@ -25,6 +26,20 @@ function assertNewDestination(target) {
     throw error;
   }
   throw new Error(`Destination already exists: ${target}`);
+}
+
+function sameDirectory(path, identity) {
+  try {
+    const current = lstatSync(path);
+    return (
+      current.isDirectory() &&
+      current.dev === identity.dev &&
+      current.ino === identity.ino
+    );
+  } catch (error) {
+    if (error.code === 'ENOENT' || error.code === 'ENOTDIR') return false;
+    throw error;
+  }
 }
 
 // Always select the package manager version from the generated project. npm
@@ -69,11 +84,17 @@ export function createProject(
   { skipInstall = false, install = installDependencies } = {},
 ) {
   if (!starter || !destination) throw new Error(usage);
-  const target = resolve(destination);
+  const requested = resolve(destination);
+  // Resolve the existing parent once: never follow a retargeted parent alias
+  // during publication or recursive staging cleanup.
+  const parent = realpathSync(dirname(requested));
+  const parentIdentity = lstatSync(parent);
+  const target = join(parent, basename(requested));
   assertNewDestination(target);
   // Generate and install in a sibling temporary directory. If anything fails,
   // only our own stage is deleted; an existing destination is never touched.
-  const stage = mkdtempSync(join(dirname(target), '.revogrid-create-'));
+  const stage = mkdtempSync(join(parent, '.revogrid-create-'));
+  const stageIdentity = lstatSync(stage);
   const project = join(stage, 'project');
   try {
     createTrialStarter(starter, project);
@@ -86,23 +107,57 @@ export function createProject(
     // Reserve the destination with mkdir (fails atomically if it appeared
     // during install). Move entries within the same filesystem; preserve
     // relative pnpm links and don't replace an existing destination directory.
-    mkdirSync(target);
+    const unchangedParent = () =>
+      realpathSync(dirname(requested)) === parent &&
+      sameDirectory(parent, parentIdentity) &&
+      sameDirectory(stage, stageIdentity);
+    if (!unchangedParent()) {
+      throw new Error(
+        'Destination parent or staging directory changed during creation.',
+      );
+    }
+    const names = readdirSync(project);
+    // Keep the reservation private until publication is complete. A competing
+    // creator cannot claim it, and other OS users cannot add colliding files.
+    mkdirSync(target, { mode: 0o700 });
+    const targetIdentity = lstatSync(target);
     const moved = [];
     try {
-      for (const name of readdirSync(project)) {
+      for (const name of names) {
+        if (!unchangedParent() || !sameDirectory(target, targetIdentity)) {
+          throw new Error('Destination changed during creation.');
+        }
+        assertNewDestination(join(target, name));
+        const identity = lstatSync(join(project, name));
         renameSync(join(project, name), join(target, name));
-        moved.push(name);
+        moved.push({ name, identity });
       }
+      if (!unchangedParent() || !sameDirectory(target, targetIdentity)) {
+        throw new Error('Destination changed during creation.');
+      }
+      chmodSync(target, 0o777 & ~process.umask());
     } catch (error) {
-      for (const name of moved.reverse()) {
-        renameSync(join(target, name), join(project, name));
+      if (
+        sameDirectory(target, targetIdentity) &&
+        sameDirectory(stage, stageIdentity)
+      ) {
+        for (const { name, identity } of moved.reverse()) {
+          const entry = join(target, name);
+          const current = lstatSync(entry, { throwIfNoEntry: false });
+          if (current?.dev === identity.dev && current.ino === identity.ino) {
+            renameSync(entry, join(project, name));
+          }
+        }
+        // Never remove a nonempty directory that now contains unrelated files.
+        if (readdirSync(target).length === 0) rmdirSync(target);
       }
-      rmdirSync(target);
       throw error;
     }
-    return target;
+    return requested;
   } finally {
-    rmSync(stage, { recursive: true, force: true });
+    if (sameDirectory(stage, stageIdentity)) {
+      rmSync(stage, { recursive: true, force: true });
+    }
   }
 }
 

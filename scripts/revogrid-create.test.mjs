@@ -5,8 +5,10 @@ import {
   mkdirSync,
   readFileSync,
   readdirSync,
+  renameSync,
   rmSync,
   symlinkSync,
+  unlinkSync,
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -171,6 +173,76 @@ test('destination created while installing is never overwritten', () =>
     );
     assert.equal(readFileSync(join(target, 'sentinel'), 'utf8'), 'keep');
     assert.deepEqual(readdirSync(base), ['new']);
+  }));
+
+test('a symlink parent retargeted during installation is rejected and the original stage is removed', () =>
+  fixture((base) => {
+    const original = join(base, 'original');
+    const replacement = join(base, 'replacement');
+    const alias = join(base, 'alias');
+    mkdirSync(original);
+    mkdirSync(replacement);
+    writeFileSync(join(replacement, 'sentinel'), 'keep');
+    const type = process.platform === 'win32' ? 'junction' : 'dir';
+    symlinkSync(original, alias, type);
+    assert.throws(
+      () =>
+        createProject('react/tree', join(alias, 'new'), {
+          install() {
+            unlinkSync(alias);
+            symlinkSync(replacement, alias, type);
+          },
+        }),
+      /changed during creation/,
+    );
+    assert.deepEqual(readdirSync(original), []);
+    assert.deepEqual(readdirSync(replacement), ['sentinel']);
+    assert.equal(readFileSync(join(replacement, 'sentinel'), 'utf8'), 'keep');
+  }));
+
+test('an unchanged symlink parent creates the requested project without leaving staging', () =>
+  fixture((base) => {
+    const original = join(base, 'original');
+    const alias = join(base, 'alias');
+    mkdirSync(original);
+    symlinkSync(
+      original,
+      alias,
+      process.platform === 'win32' ? 'junction' : 'dir',
+    );
+    const destination = join(alias, 'new');
+    assert.equal(
+      createProject('react/tree', destination, { skipInstall: true }),
+      destination,
+    );
+    assert.deepEqual(readdirSync(original), ['new']);
+  }));
+
+test('a replaced real parent cannot cause cleanup of an unrelated stage', () =>
+  fixture((base) => {
+    const parent = join(base, 'parent');
+    const movedParent = join(base, 'moved');
+    mkdirSync(parent);
+    let stageName;
+    assert.throws(
+      () =>
+        createProject('react/tree', join(parent, 'new'), {
+          install(project) {
+            stageName = readdirSync(parent)[0];
+            renameSync(parent, movedParent);
+            mkdirSync(parent);
+            mkdirSync(join(parent, stageName));
+            writeFileSync(join(parent, stageName, 'sentinel'), 'keep');
+          },
+        }),
+      /changed during creation/,
+    );
+    assert.deepEqual(readdirSync(parent), [stageName]);
+    assert.equal(
+      readFileSync(join(parent, stageName, 'sentinel'), 'utf8'),
+      'keep',
+    );
+    assert.ok(readdirSync(movedParent).includes(stageName));
   }));
 
 test('npm pack includes every generator input but excludes private registry config and locks', () => {
