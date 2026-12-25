@@ -1,7 +1,7 @@
 # RevoGrid Pro — Boilerplate Examples
 
 Starter templates for RevoGrid Pro packages across all major frameworks.
-Each example is a self-contained project you can clone, install, and run in minutes.
+Each licensed example is a self-contained project you can clone, install, and run in minutes. You can also generate anonymous Trial starters (including Next.js App Router) from the same examples.
 
 ## Examples
 
@@ -21,7 +21,7 @@ Each example is available for five frameworks:
 ## Prerequisites
 
 - **Node.js** 22.22.3+, 24.15+, or 26.x, matching the Angular 22 compatibility range. Release verification uses Node.js 24.
-- **pnpm** 10+
+- **pnpm** 11.25+ (in the pnpm 11 line)
 - The included `.npmrc` points `@revolist` packages to the RevoGrid package registry:
 
   ```bash
@@ -47,6 +47,72 @@ Every starter imports package CSS through its public export, for example
 an internal `dist/*.css` filename into an application; those filenames differ
 between full and trial packages.
 
+## Try a framework without a licence
+
+From the cloned repository root, create a **new standalone Trial project** outside
+this checkout. Choose one of `react`, `vue`, `angular`, `nextjs`, `svelte`, or
+`vanilla-ts`, followed by `/tree` or `/pivot`:
+
+```bash
+node scripts/create-trial-starter.mjs react/tree ../my-tree
+cd ../my-tree
+pnpm install
+pnpm dev
+```
+
+For example, use `vue/pivot`, `angular/tree`, or `nextjs/tree` instead. The generator
+copies the existing example and writes a public-registry `.npmrc` and exact Trial
+package aliases for the Pro and Pivot imports. It does not modify the source
+checkout, copy the licensed lockfile, or require a token. The first install creates
+an independent lockfile. With the tree starter, try **Collapse All**, then **Expand
+All** to check the interaction.
+
+The Next.js variant uses the App Router and a client-only dynamic import
+(`ssr: false`) to prevent evaluating grid plugins on the server. It reuses the
+React example, including Revo UI controls. Use `pnpm build` to validate production
+compilation, then `pnpm preview` to serve the production build. The generated
+Next.js starter explicitly uses Webpack: the obfuscated 4.13.4 Trial build
+exceeded the available memory during a Turbopack build, while the Webpack
+production build and Tree interaction succeeded. This does not imply the same
+limitation in licensed packages. The grid runs client-side, not server-rendered.
+
+Trial packages are obfuscated evaluation builds, not licensed production builds.
+They may have different build, performance, CSP, or debugging characteristics.
+The generated Angular examples retain their bundle-size warnings but use a
+separate, bounded Trial build error thresholds (Tree 5 MB, Pivot 9 MB) because
+the obfuscated packages are larger. The licensed projects and their budgets are unchanged.
+See the [trial package limitations](https://pro.rv-grid.com/legal/trial/). To upgrade,
+replace the Pro/Pivot npm aliases in the generated `package.json` with the licensed
+package versions and follow the [paid installation guide](https://pro.rv-grid.com/guides/installation/).
+The application imports stay unchanged.
+
+Maintainers can regenerate and build a public starter matrix without accessing the
+paid registry:
+
+```bash
+pnpm test:trial-starter
+pnpm verify:trial-starters react/tree vue/tree angular/tree nextjs/tree
+```
+
+This matrix creates a temporary standalone project per requested starter; it
+installs from the public Trial registry and builds for production. It is not a
+replacement for licensed-package verification below.
+
+For a real browser check, install the repository's verification dependencies and
+Chromium once, then launch the generated application with `pnpm preview`:
+
+```bash
+pnpm install
+pnpm exec playwright install chromium
+node scripts/smoke-trial-starter.mjs tree http://localhost:4173
+```
+
+Use the actual URL printed by the application; substitute `pivot` for a Pivot
+starter. The checks exercise Tree expand/collapse or Pivot totals (5350 sales and
+84 quantity) and fail on unexpected browser errors or local HTTP errors. For
+WebKit, install `playwright install webkit` and set `STARTER_BROWSER=webkit`
+when invoking the smoke script.
+
 ## Available scripts
 
 | Script         | Description                          |
@@ -68,9 +134,9 @@ not use monorepo workspace packages or an existing root `node_modules` tree.
 
 ## Packages used
 
-| Package                                     | Description                                   |
-| ------------------------------------------- | --------------------------------------------- |
-| [`@revolist/revogrid`](https://rv-grid.com) | Core grid (Web Component)                     |
+| Package                                     | Description                                    |
+| ------------------------------------------- | ---------------------------------------------- |
+| [`@revolist/revogrid`](https://rv-grid.com) | Core grid (Web Component)                      |
 | `@revolist/pivot`                           | Direct Pivot API at version 4.13.4             |
 | `@revolist/revogrid-pro`                    | Shared Pro APIs and Tree API at version 4.13.4 |
 
