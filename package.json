@@ -8,6 +8,13 @@
   },
   "scripts": {
     "verify:starters": "node scripts/verify-starters.mjs",
-    "verify:starters:installed": "node scripts/verify-starters.mjs --skip-install"
+    "verify:starters:installed": "node scripts/verify-starters.mjs --skip-install",
+    "create:trial-starter": "node scripts/create-trial-starter.mjs",
+    "test:trial-starter": "node --test scripts/create-trial-starter.test.mjs",
+    "verify:trial-starters": "node scripts/verify-trial-starters.mjs",
+    "test:starter-browser": "node scripts/smoke-trial-starter.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
   }
 }
