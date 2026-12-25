@@ -49,9 +49,32 @@ between full and trial packages.
 
 ## Try a framework without a licence
 
-From the cloned repository root, create a **new standalone Trial project** outside
-this checkout. Choose one of `react`, `vue`, `angular`, `nextjs`, `svelte`, or
-`vanilla-ts`, followed by `/tree` or `/pivot`:
+With a supported Node.js version, npm, and Git installed, create and install a
+new standalone Trial project in **one command**, without cloning the repository or
+having pnpm installed globally:
+
+```bash
+npx --yes --package=github:revolist/revogrid-pro-boilerplate revogrid-create react/tree my-tree
+cd my-tree
+npm run dev
+```
+
+This runs the existing generator and installs with the exact pnpm version pinned
+in the generated manifest. The CLI accepts only a new destination directory with
+an existing parent; it stages generation and installation before releasing the
+new directory and refuses to overwrite an existing file or directory. It does
+not request or create licence credentials. Internet access is needed to retrieve
+the CLI and public packages. The command can be pinned to a reviewed Git commit
+by adding `#<commit-sha>` to the GitHub package specifier. The CLI is distributed
+from this repository, not a separately published npm package.
+
+Append `--skip-install` to generate files without installing dependencies. For
+subsequent installs, use the project's pinned pnpm version. Run `npm run build`
+to validate a production build; `npm run dev` starts the development server.
+
+From the cloned repository root, the generator-only workflow is still available.
+Choose one of `react`, `vue`, `angular`, `nextjs`, `svelte`, or `vanilla-ts`,
+followed by `/tree` or `/pivot`:
 
 ```bash
 node scripts/create-trial-starter.mjs react/tree ../my-tree
@@ -91,6 +114,7 @@ paid registry:
 
 ```bash
 pnpm test:trial-starter
+pnpm test:trial-cli
 pnpm verify:trial-starters react/tree vue/tree angular/tree nextjs/tree
 ```
 
