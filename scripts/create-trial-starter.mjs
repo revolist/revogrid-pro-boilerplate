@@ -3,9 +3,18 @@ import {
   existsSync,
   mkdirSync,
   readFileSync,
+  realpathSync,
   writeFileSync,
 } from 'node:fs';
-import { basename, isAbsolute, join, relative, resolve } from 'node:path';
+import {
+  basename,
+  dirname,
+  isAbsolute,
+  join,
+  relative,
+  resolve,
+  sep,
+} from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const frameworks = [
@@ -38,6 +47,11 @@ function compatibleCore(pinned) {
   return major > 4 || (major === 4 && minor >= 35) ? pinned : verifiedCore;
 }
 
+function isWithin(parent, child) {
+  const path = relative(parent, child);
+  return path !== '..' && !path.startsWith(`..${sep}`) && !isAbsolute(path);
+}
+
 export function createTrialStarter(starter, destination) {
   const [framework, example, ...rest] = (starter || '').split('/');
   if (
@@ -55,15 +69,20 @@ export function createTrialStarter(starter, destination) {
   // Adapt the existing React example rather than maintaining a second grid.
   const source = join(root, next ? 'react' : framework, example);
   const target = resolve(destination);
-  const fromSource = relative(source, target);
-  if (
-    !fromSource ||
-    (!fromSource.startsWith('..') && !isAbsolute(fromSource))
-  ) {
-    throw new Error('Destination must be outside the source starter.');
+  if (isWithin(root, target)) {
+    throw new Error('Destination must be outside the starter checkout.');
   }
   if (existsSync(target))
     throw new Error(`Destination already exists: ${target}`);
+  // The destination is new and mkdirSync requires an existing parent. Resolve
+  // that parent to prevent a symlink/junction from writing into the checkout.
+  const canonicalTarget = join(
+    realpathSync(dirname(target)),
+    basename(target),
+  );
+  if (isWithin(realpathSync(root), canonicalTarget)) {
+    throw new Error('Destination must be outside the starter checkout.');
+  }
 
   const manifest = JSON.parse(
     readFileSync(join(source, 'package.json'), 'utf8'),

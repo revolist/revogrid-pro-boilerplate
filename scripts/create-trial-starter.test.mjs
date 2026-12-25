@@ -1,7 +1,14 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, rmSync, existsSync } from 'node:fs';
+import {
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  existsSync,
+  symlinkSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { createTrialStarter } from './create-trial-starter.mjs';
 
@@ -102,4 +109,45 @@ test('reject unknown or traversal starter names before writing', () => {
     );
   }
   assert.equal(existsSync('./should-not-exist'), false);
+});
+
+test('reject destinations within the checkout without writing', () => {
+  const root = fileURLToPath(new URL('../', import.meta.url));
+  for (const relativeTarget of [
+    'react/tree/..trial-safety-test',
+    'vue/tree/trial-safety-test',
+    'scripts/nextjs-starter/trial-safety-test',
+  ]) {
+    const target = join(root, relativeTarget);
+    assert.equal(existsSync(target), false);
+    assert.throws(
+      () => createTrialStarter('react/tree', target),
+      /outside the starter checkout/,
+    );
+    assert.equal(existsSync(target), false);
+  }
+});
+
+test('reject a checkout destination through a symlink but allow an outside sibling', () => {
+  const root = fileURLToPath(new URL('../', import.meta.url));
+  const directory = mkdtempSync(join(tmpdir(), 'revo-starter-'));
+  try {
+    const alias = join(directory, 'checkout');
+    symlinkSync(
+      root,
+      alias,
+      process.platform === 'win32' ? 'junction' : 'dir',
+    );
+    const target = join(alias, 'react', 'tree', 'trial-safety-test');
+    assert.throws(
+      () => createTrialStarter('react/tree', target),
+      /outside the starter checkout/,
+    );
+    assert.equal(existsSync(target), false);
+    const outside = join(directory, '..trial-sibling');
+    createTrialStarter('react/tree', outside);
+    assert.ok(existsSync(join(outside, 'package.json')));
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
 });
