@@ -8,6 +8,63 @@
   },
   "scripts": {
     "verify:starters": "node scripts/verify-starters.mjs",
-    "verify:starters:installed": "node scripts/verify-starters.mjs --skip-install"
-  }
+    "verify:starters:installed": "node scripts/verify-starters.mjs --skip-install",
+    "create:trial-starter": "node scripts/create-trial-starter.mjs",
+    "test:trial-starter": "node --test scripts/create-trial-starter.test.mjs",
+    "verify:trial-starters": "node scripts/verify-trial-starters.mjs",
+    "test:starter-browser": "node scripts/smoke-trial-starter.mjs",
+    "test:trial-cli": "node --test scripts/revogrid-create.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  },
+  "version": "0.0.0",
+  "bin": {
+    "revogrid-create": "scripts/revogrid-create.mjs"
+  },
+  "files": [
+    "scripts/revogrid-create.mjs",
+    "scripts/create-trial-starter.mjs",
+    "scripts/nextjs-starter",
+    "angular/*/src/**/*",
+    "angular/*/index.html",
+    "angular/*/package.json",
+    "angular/*/pnpm-workspace.yaml",
+    "angular/*/tsconfig.json",
+    "angular/*/vite.config.ts",
+    "angular/*/svelte.config.js",
+    "angular/*/angular.json",
+    "react/*/src/**/*",
+    "react/*/index.html",
+    "react/*/package.json",
+    "react/*/pnpm-workspace.yaml",
+    "react/*/tsconfig.json",
+    "react/*/vite.config.ts",
+    "react/*/svelte.config.js",
+    "react/*/angular.json",
+    "svelte/*/src/**/*",
+    "svelte/*/index.html",
+    "svelte/*/package.json",
+    "svelte/*/pnpm-workspace.yaml",
+    "svelte/*/tsconfig.json",
+    "svelte/*/vite.config.ts",
+    "svelte/*/svelte.config.js",
+    "svelte/*/angular.json",
+    "vanilla-ts/*/src/**/*",
+    "vanilla-ts/*/index.html",
+    "vanilla-ts/*/package.json",
+    "vanilla-ts/*/pnpm-workspace.yaml",
+    "vanilla-ts/*/tsconfig.json",
+    "vanilla-ts/*/vite.config.ts",
+    "vanilla-ts/*/svelte.config.js",
+    "vanilla-ts/*/angular.json",
+    "vue/*/src/**/*",
+    "vue/*/index.html",
+    "vue/*/package.json",
+    "vue/*/pnpm-workspace.yaml",
+    "vue/*/tsconfig.json",
+    "vue/*/vite.config.ts",
+    "vue/*/svelte.config.js",
+    "vue/*/angular.json"
+  ]
 }
